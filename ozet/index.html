@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Arş · Yılın Özeti</title>
+  <meta name="description" content="Bir yıl boyunca namaz, Kur'an, zikir ve kaza. Görmek için dokun." />
+  <meta name="theme-color" content="#3A2780" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Arş" />
+  <meta property="og:title" content="Arş · Yılın Özeti" />
+  <meta property="og:description" content="Bir yıl boyunca namaz, Kur'an, zikir ve kaza. Görmek için dokun." />
+  <meta property="og:image" content="https://arsofficial.github.io/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Arş · Yılın Özeti" />
+  <meta name="twitter:image" content="https://arsofficial.github.io/og.png" />
+  <!--
+    Yılın Özeti paylaşım sayfası (uygulamadaki "Paylaş"). Sayılar bağlantının içinde gelir, sunucu yok:
+    ?y=2026&ad=İclal&u=iclal&n=1237&s=47&k=1075&h=1&z=38209&kn=240&ko=3&v=İkindi&vy=89&ay=Mart&ayy=96
+    Asıl iş özeti göstermek; altta "Arş'ı indir" ve (kullanıcı adı varsa) "Namaz arkadaşı ol".
+    Evrensel link yalnız /davet'i kapsar; bu sayfa uygulama yüklü olsa da tarayıcıda açılır.
+  -->
+  <style>
+    :root { --beyaz: #fff; --soluk: rgba(255,255,255,.72); --altin: #F2CF7E; --lavanta: #CDBBFF; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    html { background: #1A1250; }
+    body {
+      min-height: 100vh; min-height: 100dvh; color: var(--beyaz);
+      font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: linear-gradient(170deg, #8F74DB 0%, #4B35A8 40%, #1A1250 100%);
+      display: flex; justify-content: center; padding: max(20px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
+      overflow-x: hidden;
+    }
+    .daire { position: fixed; border-radius: 50%; pointer-events: none; background: rgba(255,255,255,.07); }
+    .d1 { width: 120vw; height: 120vw; top: -55vw; right: -45vw; }
+    .d2 { width: 80vw; height: 80vw; bottom: -30vw; left: -35vw; background: rgba(205,187,255,.09); }
+    main { position: relative; width: 100%; max-width: 440px; }
+    header { display: flex; align-items: center; gap: 10px; margin-bottom: 26px; }
+    header img { width: 36px; height: 36px; border-radius: 10px; }
+    header span { font-weight: 700; font-size: 18px; color: var(--soluk); }
+    .ust { font-weight: 600; font-size: 13px; letter-spacing: 2px; color: var(--lavanta); text-transform: uppercase; }
+    h1 { margin: 6px 0 4px; font-size: clamp(40px, 13vw, 64px); line-height: 1.02; letter-spacing: -1.5px; font-weight: 800; word-break: break-word; }
+    .alt { margin: 0 0 22px; font-size: 20px; color: var(--soluk); }
+    .kart {
+      border-radius: 28px; padding: 18px; background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    }
+    .kutular { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .kutu { border-radius: 16px; padding: 12px 14px; background: rgba(11,18,48,.35); min-width: 0; opacity: 0; transform: translateY(14px); animation: gel .6s cubic-bezier(.2,.8,.2,1) forwards; }
+    .kutu.genis { grid-column: 1 / -1; }
+    .kutu b { display: block; font-size: 11px; letter-spacing: 1px; color: var(--soluk); font-weight: 600; text-transform: uppercase; }
+    .kutu strong { display: block; font-size: 30px; font-weight: 800; letter-spacing: -.5px; margin-top: 4px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .kutu small { font-size: 13px; color: var(--soluk); }
+    .dua { margin: 16px 2px 2px; color: var(--altin); font-weight: 600; font-size: 17px; }
+    @keyframes gel { to { opacity: 1; transform: none; } }
+    .btn { display: flex; align-items: center; justify-content: center; gap: 8px; height: 54px; border-radius: 27px; text-decoration: none; font-weight: 700; font-size: 17px; margin-top: 12px; }
+    .btn.ana { background: #fff; color: #2E2070; margin-top: 24px; }
+    .btn.ikinci { border: 1.5px solid rgba(255,255,255,.5); color: #fff; }
+    .not { text-align: center; font-size: 13px; color: var(--soluk); margin-top: 14px; }
+    .gizli { display: none; }
+  </style>
+</head>
+<body>
+  <div class="daire d1"></div>
+  <div class="daire d2"></div>
+  <main>
+    <header><img src="../logo.png" alt="" /><span>Arş</span></header>
+    <div class="ust" id="ust">Yılın Özeti</div>
+    <h1 id="ad">Arş</h1>
+    <p class="alt" id="alt">Namaz vakitleri, hatim ve namaz arkadaşı.</p>
+
+    <section class="kart" id="kart">
+      <div class="kutular" id="kutular"></div>
+      <p class="dua">Allah kabul etsin.</p>
+    </section>
+
+    <a class="btn ana" id="indir" href="https://arsofficial.github.io/">Sen de Arş'la Takip Et</a>
+    <a class="btn ikinci gizli" id="arkadas" href="#">Namaz Arkadaşı Ol</a>
+    <p class="not" id="not"></p>
+  </main>
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search);
+      var sayi = function (k) { var v = parseInt(q.get(k) || '', 10); return isFinite(v) && v > 0 ? v : 0; };
+      var yazi = function (k, max) { return (q.get(k) || '').trim().slice(0, max || 40); };
+      var fmt = function (n) { return n.toLocaleString('tr-TR'); };
+
+      var yil = sayi('y');
+      var ad = yazi('ad', 40);
+      var u = yazi('u', 40).replace(/[^a-zA-Z0-9_.]/g, '');
+      var ua = navigator.userAgent || '';
+      var ios = /iPhone|iPad|iPod/i.test(ua);
+      var android = /Android/i.test(ua);
+      var magaza = ios ? 'https://apps.apple.com/app/id6826533482'
+        : android ? 'https://play.google.com/store/apps/details?id=com.arsapp.app'
+        : 'https://arsofficial.github.io/';
+      document.getElementById('indir').href = magaza;
+
+      var kutular = [
+        sayi('n') && { ad: 'Namaz', deger: sayi('n'), birim: 'vakit' },
+        sayi('s') > 1 && { ad: 'En Uzun Seri', deger: sayi('s'), birim: 'gün' },
+        sayi('k') && { ad: "Kur'an", deger: sayi('k'), birim: 'sayfa' },
+        sayi('h') && { ad: 'Hatim', deger: sayi('h'), birim: 'tamamlandı' },
+        sayi('z') && { ad: 'Zikir', deger: sayi('z'), birim: 'kez' },
+        sayi('kn') && { ad: 'Kaza Namazı', deger: sayi('kn'), birim: 'vakit' },
+        sayi('ko') && { ad: 'Kaza Orucu', deger: sayi('ko'), birim: 'gün' },
+        yazi('v', 12) && { ad: 'En Sadık Vakit', metin: yazi('v', 12), birim: sayi('vy') ? '%' + sayi('vy') : '' },
+        yazi('ay', 12) && { ad: 'En Güzel Ay', metin: yazi('ay', 12), birim: sayi('ayy') ? '%' + sayi('ayy') : '' },
+      ].filter(Boolean);
+
+      if (!yil || !kutular.length) {
+        // Eksik bağlantı: yalnız tanıtım
+        document.getElementById('kart').classList.add('gizli');
+        document.getElementById('ust').textContent = 'Arş';
+        return;
+      }
+
+      document.title = (ad || 'Arş') + ' · ' + yil + ' Yılın Özeti';
+      document.getElementById('ust').textContent = yil + ' Yılın Özeti';
+      document.getElementById('ad').textContent = ad || (u ? '@' + u : yil + '');
+      document.getElementById('alt').textContent = u && ad ? '@' + u : 'Bir yıl boyunca namaz, Kur\'an ve zikir';
+
+      // Tek kalan kutu tam genişlik olsun
+      var kap = document.getElementById('kutular');
+      kutular.forEach(function (x, i) {
+        var el = document.createElement('div');
+        el.className = 'kutu' + (i === kutular.length - 1 && kutular.length % 2 ? ' genis' : '');
+        el.style.animationDelay = (0.08 * i) + 's';
+        var b = document.createElement('b'); b.textContent = x.ad;
+        var s = document.createElement('strong'); s.textContent = x.metin || '0';
+        var m = document.createElement('small'); m.textContent = x.birim;
+        el.appendChild(b); el.appendChild(s); el.appendChild(m);
+        kap.appendChild(el);
+        if (!x.metin) say(s, x.deger, 0.08 * i * 1000);
+      });
+
+      // Sayılar sıfırdan sayarak gelir
+      function say(el, n, gecikme) {
+        var sure = Math.min(1600, 700 + n / 4);
+        setTimeout(function () {
+          var bas = performance.now();
+          (function adim(t) {
+            var p = Math.min(1, (t - bas) / sure);
+            el.textContent = fmt(Math.round(n * (1 - Math.pow(1 - p, 3))));
+            if (p < 1) requestAnimationFrame(adim);
+          })(bas);
+        }, gecikme);
+      }
+
+      if (u) {
+        var a = document.getElementById('arkadas');
+        // Evrensel link: uygulama yüklüyse arkadaşlık isteği açılır, değilse davet sayfası mağazaya yönlendirir
+        a.href = 'https://arsofficial.github.io/davet?u=' + encodeURIComponent(u);
+        a.textContent = (ad ? ad.split(' ')[0] : '@' + u) + ' ile Namaz Arkadaşı Ol';
+        a.classList.remove('gizli');
+      }
+    })();
+  </script>
+</body>
+</html>
