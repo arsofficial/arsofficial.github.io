@@ -20,8 +20,9 @@
   <!--
     Yılın Özeti paylaşım sayfası (uygulamadaki "Paylaş"). Sayılar bağlantının içinde gelir, sunucu yok:
     ?y=2026&ad=İclal&u=iclal&n=1237&s=47&k=1075&h=1&z=38209&kn=240&ko=3&v=İkindi&vy=89&ay=Mart&ayy=96&ark=Zarife&arg=142
-    Asıl iş özeti göstermek; altta "Arş'ı indir" ve (kullanıcı adı varsa) "Namaz arkadaşı ol".
-    Evrensel link yalnız /davet'i kapsar; bu sayfa uygulama yüklü olsa da tarayıcıda açılır.
+    Asıl iş özeti göstermek; altta "Sen de kendi özetini gör" (Arş yüklüyse uygulamada açar, değilse mağaza) ve
+    (kullanıcı adı varsa) "Namaz arkadaşı ol". Arş yüklüyse bağlantı zaten uygulamada açılır (evrensel link /ozet,
+    src/app/ozet.tsx); bu sayfa uygulaması olmayanlar ve bağlantıyı tarayıcıda açanlar için.
   -->
   <style>
     :root { --beyaz: #fff; --soluk: rgba(255,255,255,.72); --altin: #F2CF7E; --lavanta: #CDBBFF; }
@@ -78,7 +79,7 @@
       <p class="dua">Allah kabul etsin.</p>
     </section>
 
-    <a class="btn ana" id="indir" href="https://arsofficial.github.io/">Sen de Arş'la Takip Et</a>
+    <a class="btn ana" id="indir" href="https://arsofficial.github.io/">Sen de Kendi Özetini Gör</a>
     <a class="btn ikinci gizli" id="arkadas" href="#">Namaz Arkadaşı Ol</a>
     <p class="not" id="not"></p>
   </main>
@@ -98,7 +99,8 @@
       var magaza = ios ? 'https://apps.apple.com/app/id6826533482'
         : android ? 'https://play.google.com/store/apps/details?id=com.arsapp.app'
         : 'https://arsofficial.github.io/';
-      document.getElementById('indir').href = magaza;
+      var indir = document.getElementById('indir');
+      indir.href = magaza;
 
       var kutular = [
         sayi('n') && { ad: 'Namaz', deger: sayi('n'), birim: 'vakit' },
@@ -156,6 +158,17 @@
           })(bas);
         }, gecikme);
       }
+
+      // "Sen de Kendi Özetini Gör": Arş yüklüyse uygulamada kendi özeti açılır, değilse mağaza (davet sayfasındaki yol)
+      indir.addEventListener('click', function (e) {
+        if (!(ios || android)) return;
+        e.preventDefault();
+        var t = Date.now();
+        location.href = 'ars://yil-ozeti?yil=' + yil;
+        setTimeout(function () {
+          if (!document.hidden && Date.now() - t < 2500) location.href = magaza;
+        }, 1400);
+      });
 
       if (u) {
         var a = document.getElementById('arkadas');
