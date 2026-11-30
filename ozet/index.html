@@ -18,7 +18,7 @@
   <meta name="twitter:image" content="https://arsofficial.github.io/og.png" />
   <!--
     Yılın Özeti paylaşım sayfası (uygulamadaki "Paylaş"). Sayılar bağlantının içinde gelir, sunucu yok:
-    ?y=2026&ad=İclal&u=iclal&n=1237&s=47&k=1075&h=1&z=38209&kn=240&ko=3&v=İkindi&vy=89&ay=Mart&ayy=96
+    ?y=2026&ad=İclal&u=iclal&n=1237&s=47&k=1075&h=1&z=38209&kn=240&ko=3&v=İkindi&vy=89&ay=Mart&ayy=96&ark=Zarife&arg=142
     Asıl iş özeti göstermek; altta "Arş'ı indir" ve (kullanıcı adı varsa) "Namaz arkadaşı ol".
     Evrensel link yalnız /davet'i kapsar; bu sayfa uygulama yüklü olsa da tarayıcıda açılır.
   -->
@@ -109,6 +109,12 @@
         sayi('ko') && { ad: 'Kaza Orucu', deger: sayi('ko'), birim: 'gün' },
         yazi('v', 12) && { ad: 'En Sadık Vakit', metin: yazi('v', 12), birim: sayi('vy') ? '%' + sayi('vy') : '' },
         yazi('ay', 12) && { ad: 'En Güzel Ay', metin: yazi('ay', 12), birim: sayi('ayy') ? '%' + sayi('ayy') : '' },
+        // Yılın arkadaşı: yalnız ilk adı gelir
+        yazi('ark', 20) && {
+          ad: 'Yılın Arkadaşı',
+          metin: yazi('ark', 20).split(/\s+/)[0],
+          birim: sayi('arg') ? fmt(sayi('arg')) + ' gün birlikte' : sayi('arh') ? fmt(sayi('arh')) + ' ortak hatim' : '',
+        },
       ].filter(Boolean);
 
       if (!yil || !kutular.length) {
