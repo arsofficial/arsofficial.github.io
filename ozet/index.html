@@ -20,9 +20,10 @@
   <!--
     Yılın Özeti paylaşım sayfası (uygulamadaki "Paylaş"). Sayılar bağlantının içinde gelir, sunucu yok:
     ?y=2026&ad=İclal&u=iclal&n=1237&s=47&k=1075&h=1&z=38209&kn=240&ko=3&v=İkindi&vy=89&ay=Mart&ayy=96&ark=Zarife&arg=142
-    Asıl iş özeti göstermek; altta "Sen de kendi özetini gör" (Arş yüklüyse uygulamada açar, değilse mağaza) ve
-    (kullanıcı adı varsa) "Namaz arkadaşı ol". Arş yüklüyse bağlantı zaten uygulamada açılır (evrensel link /ozet,
-    src/app/ozet.tsx); bu sayfa uygulaması olmayanlar ve bağlantıyı tarayıcıda açanlar için.
+    Asıl iş özeti göstermek; altta "Sen de kendi özetini gör" (yeni sürüm yüklüyse uygulamada kendi özeti, eski sürüm
+    ya da Arş yoksa mağaza: güncelle / indir) ve (kullanıcı adı varsa) "Namaz arkadaşı ol".
+    iOS evrensel linke /ozet eklenmedi: aynı ayar 1.2'ye de uygulanır, onda bu ekran yok. Android'de yeni sürüm
+    /ozet'i kendisi açar (src/app/ozet.tsx).
   -->
   <style>
     :root { --beyaz: #fff; --soluk: rgba(255,255,255,.72); --altin: #F2CF7E; --lavanta: #CDBBFF; }
@@ -159,12 +160,13 @@
         }, gecikme);
       }
 
-      // "Sen de Kendi Özetini Gör": Arş yüklüyse uygulamada kendi özeti açılır, değilse mağaza (davet sayfasındaki yol)
+      // "Sen de Kendi Özetini Gör": arsozet:// yalnız Yılın Özeti'ni içeren sürümde var. O sürüm yüklüyse kendi özeti
+      // açılır; eski sürüm (1.2) bu adresi tanımaz, sayfa mağazaya geçer ve mağaza "Güncelle" gösterir; Arş yoksa "Al".
       indir.addEventListener('click', function (e) {
         if (!(ios || android)) return;
         e.preventDefault();
         var t = Date.now();
-        location.href = 'ars://yil-ozeti?yil=' + yil;
+        location.href = 'arsozet://yil-ozeti?yil=' + yil;
         setTimeout(function () {
           if (!document.hidden && Date.now() - t < 2500) location.href = magaza;
         }, 1400);
